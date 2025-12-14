@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Quote Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    #quoteDisplay {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input {
+      margin: 5px;
+      padding: 8px;
+      width: 90%;
+    }
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dynamic Quote Generator</h1>
+
+  <!-- Category Filter -->
+<div id="filterSection">
+  <label for="categoryFilter"><strong>Filter by Category:</strong></label>
+  <select id="categoryFilter" onchange="filterQuotes()">
+    <option value="all">All Categories</option>
+    <!-- Categories will be added dynamically -->
+  </select>
+</div>
+
+<!-- Server Sync Controls 
+<div id="syncSection">
+  <button onclick="syncWithServer()">Sync with Server</button>
+  <div id="syncNotification" style="display:none;"></div>
+</div> -->
+
+<!-- Sync Status & Controls -->
+<div id="syncSection">
+  <button onclick="syncQuotes()">Sync Quotes Now</button>
+  <div id="syncStatus" style="display:none;"></div>
+</div>
+ 
+
+<div id="syncNotification" style="display:none;"></div>
+
+  <div id="quoteDisplay">Click the button below to see a quote!</div>
+
+  <button id="newQuote">Show New Quote</button>
+
+  <!-- Add Quote Section -->
+  <div>
+    <input id="newQuoteText" type="text" placeholder="Enter a new quote" />
+    <input id="newQuoteCategory" type="text" placeholder="Enter quote category" />
+    <button onclick="addQuote()">Add Quote</button>
+  </div>
+
+    <!-- Import / Export Section -->
+  <div id="importExportSection">
+    <h3>Import / Export Quotes</h3>
+
+    <button onclick="exportQuotes()">Export Quotes (JSON)</button>
+    <br><br>
+
+    <input
+      type="file"
+      id="importFile"
+      accept=".json"
+      onchange="importFromJsonFile(event)"
+    />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
